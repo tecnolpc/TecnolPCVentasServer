@@ -1,0 +1,1 @@
+export { InsertUser, SelectUser } from './auth.type';
