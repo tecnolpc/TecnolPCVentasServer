@@ -8,8 +8,8 @@ export class AuthController {
         return sendCreated(res, newUser, "Hemos enviado un codigo de verificacion a tu correo!");
     }
 
-    static confirmAccount = async (req: Request<{ token: string }>, res: Response) => {
-        const { token } = req.params;
+    static confirmAccount = async (req: Request, res: Response) => {
+        const { token } = req.body;
         await authService.confirmAccount(token);
         return sendSuccess(res,{},"Cuenta confirmada correctamente!");
     } 

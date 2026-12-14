@@ -2,11 +2,11 @@ import { validateRequest } from "@/middleware";
 import { Router } from "express";
 import { validateUserInput } from "../middleware/validateUserInput";
 import { AuthController } from "../controllers/auth.controller";
-import { param } from "express-validator";
+import { body } from "express-validator";
 
 export const authRouter = Router();
 
-const validToken = param("token").notEmpty().withMessage("El token es requerido.");
+const validToken = body("token").notEmpty().withMessage("El token es requerido.");
 
 authRouter.post("/sign-up",
     validateUserInput,
@@ -14,7 +14,7 @@ authRouter.post("/sign-up",
     AuthController.createUser
 );
 
-authRouter.get("/confirm-account/:token",
+authRouter.post("/confirm-account",
     validToken,
     validateRequest,
     AuthController.confirmAccount
