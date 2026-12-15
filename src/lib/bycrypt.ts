@@ -8,6 +8,6 @@ export  const hashPassword = async (password : string) : Promise<string> => {
 
 export const checkPassword = async (password : string, hashedPassword : string) : Promise<boolean> => await bcrypt.compare(password, hashedPassword);
 
-export const getToken = (): string => uuidv4();
+export const generateSixDigitToken = () => Math.floor(100000 + Math.random() * 900000).toString();
 
 export const tokenExpires = () : Date => new Date(Date.now() + 15 * 60 * 1000); // 15 min

@@ -16,7 +16,7 @@ export class User extends Model {
     @Column(DataType.STRING(100))
     declare email: string;
 
-    @Column(DataType.STRING(60))
+    @Column(DataType.STRING(6))
     declare password: string;
 
     @AllowNull(true)

@@ -1,7 +1,7 @@
 import { ApiError } from "@/utils/apiError.class";
 import { InsertUser } from "../types/auth.type";
 import { IAuthRepository, authRepository } from "./auth.repository";
-import { getToken, hashPassword, tokenExpires } from "@/lib";
+import { generateSixDigitToken, hashPassword, tokenExpires } from "@/lib";
 import { AuthEmailService } from "@/email/services";
 
 class AuthService {
@@ -10,16 +10,16 @@ class AuthService {
   async createUser(data: InsertUser) {
     const { name, email } = data;
     const user = await this.authRepository.findByEmail(email);
-    if (user)
-      throw ApiError.conflict(
-        `Usuario con email: ${email} ya esta registrado.`,
-      );
-    const currentToken = getToken();
+
+    if (user)throw ApiError.conflict(`Usuario con email: ${email} ya esta registrado.`);
+
+    const currentToken = generateSixDigitToken();
 
     await AuthEmailService.sendVerificationEmail({
       name,
       email,
-      url: currentToken
+      url: '/auth/confirm-account',
+      token: currentToken
     });
 
     return await this.authRepository.create({
@@ -36,7 +36,7 @@ class AuthService {
     if(!userToken) throw ApiError.notFound("Token no válido.");
     
     //Validate if token hasn't expired
-    if (userToken.token_expires_at < new Date()) throw ApiError.unauthorized("Token expirado");
+    if (userToken.token_expires_at < new Date()) throw ApiError.unauthorized("Token expirado.");
 
     userToken.confirmed = true;
     userToken.token = null;
