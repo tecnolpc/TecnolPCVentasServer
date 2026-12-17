@@ -3,6 +3,7 @@ import { body } from "express-validator";
 import { Router } from "express";
 import { validateUserInput } from "../middleware/validateUserInput";
 import { AuthController } from "../controllers/auth.controller";
+import { validateSingInput } from "../middleware/validateSingInInput";
 
 export const authRouter = Router();
 
@@ -12,7 +13,14 @@ authRouter.post("/sign-up",
     limiter(5),
     validateUserInput,
     validateRequest,
-    AuthController.createUser
+    AuthController.singUp
+);
+
+authRouter.post("/sign-in",
+    limiter(5),
+    validateSingInput,
+    validateRequest,
+    AuthController.singIn
 );
 
 authRouter.post("/confirm-account",

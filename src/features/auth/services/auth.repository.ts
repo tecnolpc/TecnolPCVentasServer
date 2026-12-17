@@ -2,17 +2,17 @@ import { User } from "@/db/schemas";
 import { InsertUser } from "../types";
 
 export interface IAuthRepository {
-  create(data: InsertUser): Promise<User["id" | "name" | "email"]>;
-  findById(id: number): Promise<User["id" | "name" | "email"] | null>;
-  findByEmail(email: InsertUser["email"],): Promise<User["id" | "name" | "email"] | null>;
-  findToken(token: string): Promise<User["id" | "name" | "email"]>;
+  create(data: InsertUser): Promise<Pick<User, "name" | "email">>;
+  findById(id: User["id"]): Promise<User | null>;
+  findByEmail(email: User["email"]): Promise<User | null>;
+  findToken(token: User["token"]): Promise<User | null>;
+  updateById(id: User["id"], data: InsertUser): Promise<void>;
 }
 
 export class AuthRepository implements IAuthRepository {
   async create(data: InsertUser) {
-    const { id, name, email } = await User.create(data);
+    const { name, email } = await User.create(data);
     return {
-      id,
       name,
       email,
     };
@@ -27,7 +27,7 @@ export class AuthRepository implements IAuthRepository {
   async findByEmail(email: string) {
     return await User.findOne({
       where: { email },
-      attributes: ["id", "name", "email"],
+      attributes: ["id", "name", "confirmed", "email", "password"],
     });
   }
 
@@ -35,6 +35,12 @@ export class AuthRepository implements IAuthRepository {
     return await User.findOne({
       where: { token },
       attributes: ["id", "name", "email"],
+    });
+  }
+
+  async updateById(id: User["id"], data: InsertUser) {
+    await User.update(data, {
+      where: { id }
     });
   }
 }
