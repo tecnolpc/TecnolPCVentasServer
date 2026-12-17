@@ -2,7 +2,7 @@
     "compilerOptions": {
         "outDir": "./dist",
         "rootDir": "./src",
-        "lib": ["DOM", "DOM.Iterable", "ESNext"],
+        "lib": ["ESNext"],
         "target": "ESNext",
         "module": "ESNext",
         "moduleResolution": "bundler",
