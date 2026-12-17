@@ -3,14 +3,14 @@ import { renderPasswordResetEmail, renderPasswordResetEmailText, renderVerificat
 import { PasswordResetEmailData, VerificationEmailData } from "../types/email.types";
 import { EmailService } from "./Email.service";
 
-const appName = process.env.APP_NAME;
+const APP_NAME = process.env.APP_NAME;
 
 export class AuthEmailService {
     static async sendVerificationEmail(data: VerificationEmailData) {
         await EmailService.send({
             from: emailConfig.from.verification,
             to: data.email,
-            subject: `${appName} - Confirma tu cuenta`,
+            subject: `${APP_NAME} - Confirma tu cuenta`,
             text: renderVerificationEmailText(data),
             html: renderVerificationEmail(data)
         })
@@ -20,7 +20,7 @@ export class AuthEmailService {
         await EmailService.send({
             from: emailConfig.from.passwordReset,
             to: data.email,
-            subject: `${appName} - Restablece tu password `,
+            subject: `${APP_NAME} - Restablece tu password `,
             text: renderPasswordResetEmailText(data),
             html: renderPasswordResetEmail(data)
         })

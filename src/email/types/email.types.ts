@@ -7,13 +7,13 @@ export type VerificationEmailData = {
   name: string;
   token: string;
   email: string;
-  url: string;
+  url?: string;
 };
 
 export type PasswordResetEmailData = {
   name: string;
   email: string;
-  url: string;
+  url?: string;
 };
 
 export type EmailOptions = {
